@@ -109,27 +109,27 @@ There should be 3 docker daemons running on host.
 
 host: (only one)
 
-bridge: host0
-exec-root: /var/run/wisnuchost (folder)
-graph: /var/lib/wisnuchost (folder)
-host: /var/run/wisnuchost.sock (unix socket, group: docker)
-pidfile: /var/run/wisnuchost.pid
+* bridge: host0
+* exec-root: /var/run/wisnuchost (folder)
+* graph: /var/lib/wisnuchost (folder)
+* host: /var/run/wisnuchost.sock (unix socket, group: docker)
+* pidfile: /var/run/wisnuchost.pid
 
 apps:
 
-bridge: app0
-exec-root: /mnt/0/docker/wisnuc/exec-root
-graph: /mnt/0/docker/wisnuc/graph
-host: /mnt/0/docker/wisnuc/docker.sock (unix socket, group: docker)
-pidfile: /mnt/0/docker/wisnuc/docker.pid
+* bridge: app0
+* exec-root: /mnt/0/docker/wisnuc/exec-root
+* graph: /mnt/0/docker/wisnuc/graph
+* host: /mnt/0/docker/wisnuc/docker.sock (unix socket, group: docker)
+* pidfile: /mnt/0/docker/wisnuc/docker.pid
 
 third-party
 
-bridge: docker0
-exec-root: /mnt/0/docker/dockerhub/exec-root
-graph: /mnt/0/docker/dockerhub/graph
-host: /mnt/0/docker/dockerhub/docker.sock (unix socket, group: docker)
-pidfile: /mnt/0/docker/dockerhub/docker.pid
+* bridge: docker0
+* exec-root: /mnt/0/docker/dockerhub/exec-root
+* graph: /mnt/0/docker/dockerhub/graph
+* host: /mnt/0/docker/dockerhub/docker.sock (unix socket, group: docker)
+* pidfile: /mnt/0/docker/dockerhub/docker.pid
 
 
 
