@@ -2,7 +2,7 @@ Ubuntu Default
 
 In 16.04 beta2 version, official docker installation won't work on ubuntu core, so we choose the ubuntu flavored docker package, the docker.io.
 
-There are two systemd unit files configuring docker service:
+There are two systemd unit files configuring docker service, one for (Docker Remote API) socket and the other for service.
 ```
 # /lib/systemd/system/docker.socket
 
