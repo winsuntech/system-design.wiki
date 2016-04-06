@@ -50,3 +50,19 @@ Delegate=yes
 [Install]
 WantedBy=multi-user.target
 ```
+
+The default docker (network) bridge is `docker0`. Docker daemon will automatically create this bridge during startup. But if you want to use a different bridge, you must create it manually.
+
+In systemd, creating a bridge is easy. All you need is just a netdev unit file, located in `/etc/systemd/network/` folder, such as:
+```
+# filename: /etc/systemd/network/conductor0.netdev
+[NetDev]
+Name=conductor0
+Kind=bridge
+```
+
+There is no requirement for file name pattern to be the same with bridge name. Files placed /lib systemd folder also works, but the ones in /etc folder have the highest priority. For more information see:
+
+Reference:
+https://www.freedesktop.org/software/systemd/man/systemd.netdev.html
+
