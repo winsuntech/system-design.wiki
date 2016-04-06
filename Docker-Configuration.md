@@ -66,3 +66,72 @@ There is no requirement for file name pattern to be the same with bridge name. F
 Reference:
 https://www.freedesktop.org/software/systemd/man/systemd.netdev.html
 
+# Daemon
+
+https://docs.docker.com/engine/reference/commandline/daemon/
+
+For running multiple docker daemon instances on single host, the following system resources must be exclusive for each docker daemon instance:
+
+1. `bridge`, network bridge to attach container, default: `docker0`
+2. `exec-root`, root of the docker execdriver, default: `/var/run/docker`
+3. `graph`, root of the docker runtime, default: `/var/lib/docker`
+4. `host`, daemon socket(s) to connect to, default: `/var/run/docker.sock`, unix domain socket
+5. `pidfile`, default: `/var/run/docker.pid`
+
+Besides, the following option may have configuration files. They'd better to be kept in the same place with corresponding docker daemon exec-root and graph folder.
+
+```
+--config-file=/etc/docker/daemon.json
+--tlscacert=~/.docker/ca.pem         Trust certs signed only by this CA
+--tlscert=~/.docker/cert.pem         Path to TLS certificate file
+--tlskey="~/.docker/key.pem 
+```
+
+See the unit file, there is EnvironmentFile for one more layer abstraction.
+```
+/etc/default/docker
+```
+
+Also, there is a key.json (instead of pem) file located in
+```
+/etc/docker/
+```
+
+Don't know if it is used by docker daemon.
+
+# Our Configuration:
+
+There should be 3 docker daemons running on host.
+
+* wisnuchost, which is used to run the wisnuc system supervisor container
+* wisnucapps, which is used to run the wisnuc app container
+* docker0, the default one, used to run third party docker app
+
+host: (only one)
+
+bridge: host0
+exec-root: /var/run/wisnuchost (folder)
+graph: /var/lib/wisnuchost (folder)
+host: /var/run/wisnuchost.sock (unix socket, group: docker)
+pidfile: /var/run/wisnuchost.pid
+
+apps:
+
+bridge: app0
+exec-root: /mnt/0/docker/wisnuc/exec-root
+graph: /mnt/0/docker/wisnuc/graph
+host: /mnt/0/docker/wisnuc/docker.sock (unix socket, group: docker)
+pidfile: /mnt/0/docker/wisnuc/docker.pid
+
+third-party
+
+bridge: docker0
+exec-root: /mnt/0/docker/dockerhub/exec-root
+graph: /mnt/0/docker/dockerhub/graph
+host: /mnt/0/docker/dockerhub/docker.sock (unix socket, group: docker)
+pidfile: /mnt/0/docker/dockerhub/docker.pid
+
+
+
+
+
